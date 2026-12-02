@@ -22,6 +22,7 @@ header.top{background:var(--blanco);border-bottom:3px solid var(--guinda);positi
 .marca small{color:var(--dorado);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
 .marca b{color:var(--guinda);font-size:17px}
 .marca span{color:var(--gris);font-size:12.5px}
+.marca b span{color:inherit;font-size:inherit}
 .acciones{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:1px solid var(--linea);background:var(--blanco);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13.5px;display:inline-flex;gap:6px;align-items:center}
 .btn:hover{border-color:var(--guinda)}
@@ -91,10 +92,22 @@ table.rev td.vacio{color:var(--rojo)}
 .aviso.warn{background:var(--dorado-bg);border-color:#eadcc4;color:#5d4419}
 .nav-pie{display:flex;justify-content:space-between;margin-top:6px}
 .oculto{display:none!important}
+.corto{display:none}
+input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;min-height:38px}
 dialog{border:1px solid var(--linea);border-radius:12px;max-width:560px;width:92%;padding:20px}
 dialog::backdrop{background:rgba(0,0,0,.35)}
 
 @media (max-width:900px){
+  .top-in{padding:8px 12px;gap:6px 8px;flex-wrap:nowrap}
+  .marca small{display:none}
+  .marca b{font-size:15px}
+  .marca>span{font-size:11.5px}
+  .largo{display:none}.corto{display:inline}
+  .acciones{flex-wrap:nowrap;gap:6px;flex:0 0 auto}
+  .acciones .btn{padding:8px 11px;font-size:16px}
+  .acciones .btn .txt{display:none}
+  .estado{position:absolute;left:12px;right:12px;bottom:2px;text-align:left;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-in{position:relative;padding-bottom:18px}
   .wrap{grid-template-columns:1fr;padding:12px}
   nav.lado{position:static;display:flex;overflow-x:auto;gap:4px;padding:6px}
   nav.lado a{white-space:nowrap;flex:0 0 auto}
@@ -107,6 +120,45 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   .wrap{display:block}
   .card{break-inside:avoid;border-color:#bbb}
 }
+
+/* ===== Tema institucional IMSS-Bienestar ===== */
+:root{--fondo:#efe8dc;--linea:#ddd0bb;--campo:#fbf8f2;--dorado-2:#DDC9A3}
+body{background:var(--fondo) linear-gradient(180deg,#e8dfcf 0,#efe8dc 220px) no-repeat}
+header.top{background:linear-gradient(90deg,#611232 0%,#691C32 55%,#7a2440 100%);border-bottom:4px solid var(--dorado);box-shadow:0 2px 8px rgba(60,10,25,.25)}
+.marca small{color:var(--dorado-2)}
+.marca b{color:#fff}
+.marca>span,.marca>span span{color:#f0dfe5}
+.estado{color:#ecd9df}.estado.ok{color:#bfe3d5}.estado.err{color:#ffd0c9;font-weight:600}
+header .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#fff}
+header .btn:hover{background:rgba(255,255,255,.18);border-color:#fff}
+header .btn.pri{background:var(--dorado);border-color:var(--dorado);color:#3b2a10}
+header .btn.pri:hover{background:#c9a56f}
+header .btn.ver{background:var(--verde);border-color:#5f9585;color:#fff}
+nav.lado{border-color:var(--linea);box-shadow:0 1px 3px rgba(80,50,20,.08)}
+nav.lado a.act{background:var(--guinda);color:#fff}
+nav.lado a.act .pct{color:#f3dfe6}
+nav.lado a.act .barra{background:rgba(255,255,255,.25)}nav.lado a.act .barra i{background:var(--dorado-2)}
+.card{border-color:var(--linea);border-top:4px solid var(--guinda);box-shadow:0 1px 4px rgba(80,50,20,.08)}
+.grupo h3{border-bottom:0;background:var(--verde-bg);border-left:4px solid var(--verde);padding:7px 10px;border-radius:0 6px 6px 0}
+.campo{border-bottom-color:#eee6d8}
+input[type=number],input[type=text],input[type=date],textarea{background:var(--campo);border-color:#d3c4aa}
+input:focus,textarea:focus{background:#fff}
+.sn{border-color:#d3c4aa;background:var(--campo)}
+.sn button{background:var(--campo)}
+.sn button+button{border-left-color:#d3c4aa}
+.chips button{background:var(--campo);border-color:#d3c4aa}
+.col{background:#f3ece0;border-color:#e0d3bd;color:#7a6440}
+table.grid th,table.rev th{background:#f3ece0}
+table.grid th,table.grid td{border-color:#e3d7c3}
+table.grid td.tot{background:#f6f1e8}
+.btn{border-color:#d3c4aa}
+.btn.pri{background:var(--guinda);border-color:var(--guinda);color:#fff}
+@media print{
+  body{background:#fff}
+  header.top{background:#fff;box-shadow:none;border-bottom:2px solid #999}
+  .marca b{color:#000}.marca>span,.marca small{color:#444}
+  .card{border-top:1px solid #bbb;box-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -114,13 +166,13 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   <div class="top-in">
     <div class="marca">
       <small>IMSS-Bienestar · Tamaulipas · 2026</small>
-      <b>Diagnóstico Situacional de Atención Obstétrica</b>
-      <span>Hospital General Reynosa "Dr. José María Cantú Garza" · CLUES TSIMB001260</span>
+      <b><span class="largo">Diagnóstico Situacional de Atención Obstétrica</span><span class="corto">Diagnóstico Situacional Obstétrico 2026</span></b>
+      <span><span class="largo">Hospital General Reynosa "Dr. José María Cantú Garza" · CLUES TSIMB001260</span><span class="corto">HGR Reynosa · TSIMB001260</span></span>
     </div>
     <div class="acciones">
-      <button class="btn" id="bRecargar" title="Traer lo último guardado en Google Sheets">⟳ Recargar</button>
-      <button class="btn pri" id="bGuardar">💾 Guardar</button>
-      <button class="btn ver" id="bExportar">⬇ Exportar Excel</button>
+      <button class="btn" id="bRecargar" title="Traer lo último guardado en Google Sheets">⟳<span class="txt"> Recargar</span></button>
+      <button class="btn pri" id="bGuardar" title="Guardar en Google Sheets">💾<span class="txt"> Guardar</span></button>
+      <button class="btn ver" id="bExportar" title="Exportar al Excel estatal">⬇<span class="txt"> Exportar Excel</span></button>
     </div>
     <div class="estado" id="estado">Cargando…</div>
   </div>
@@ -260,7 +312,7 @@ const SECCIONES=[
    ['W','Formato: papelería específica para el Triage Obstétrico',SN]]},
   {t:'Urgencias · Código Mater',f:[
    ['X','Protocolo de Código Mater (escrito, distribuido)',SN],
-   ['Y','¿Cómo es el sistema de activación?',MULTI,{op:['Chicharra','Teléfono','Mensajería','Voceo'],ph:'Otro medio (opcional)'}]]},
+   ['Y','¿Cómo es el sistema de activación? (chicharra, teléfono, mensajería, voceo, etc.)',TXT,{ph:'Describa cómo se activa el Código Mater'}]]},
   {t:'Urgencias · Equipo de Respuesta Inmediata Obstétrica (ERIO)',f:[
    ['Z','Existe protocolo escrito, distribuido',SN],['AA','Existe registro de las intervenciones del ERIO',SN],['AB','Calendario de simulacros',SN]]},
   {t:'Urgencias · Consultorio de atención en urgencias obstétricas',f:[['AC','¿Cuenta con consultorio de atención en urgencias obstétricas?',SN]]},
@@ -347,7 +399,7 @@ function valoresExcel(){
     else if(tipo===SN){ out[col]=x; }
     else if(tipo===SNT){ const d=(v[col+'_d']||'').trim(); out[col]=d?x+'. '+d:x; }
     else if(tipo===MULTI){ const arr=[...(x||[])]; const otro=(v[col+'_d']||'').trim(); if(otro) arr.push(otro); if(arr.length) out[col]=arr.join(', '); }
-    else { const t=String(x).trim(); if(t) out[col]=t; }
+    else { const t=(Array.isArray(x)?x.join(', '):String(x)).trim(); if(t) out[col]=t; }
   })));
   PERSONAL.forEach(([,cats])=>cats.forEach(([c])=>TURNOS.forEach((t,i)=>{
     const col=numToCol(colToNum(c)+i), x=v[col];
